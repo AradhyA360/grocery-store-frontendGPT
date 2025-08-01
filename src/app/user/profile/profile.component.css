@@ -1,0 +1,21 @@
+.container {
+  max-width: 400px;
+  margin: 40px auto;
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 8px;
+}
+input,
+button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+}
+button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+}
+.success {
+  color: green;
+}

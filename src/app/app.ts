@@ -1,12 +1,22 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+// src/app/app.component.ts
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css'],
+  imports: [CommonModule, RouterModule], // ✅ Must use RouterModule, not manual import from node_modules
 })
-export class App {
-  protected readonly title = signal('grocery-store-frontend');
+export class AppComponent {
+  title = 'Online Grocery Store';
+
+  constructor(public auth: AuthService) {}
+
+  logout() {
+    this.auth.logout();
+  }
 }

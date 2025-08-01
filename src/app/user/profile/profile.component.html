@@ -1,0 +1,36 @@
+<!-- Remove the HTML boilerplate, only keep the template code for Angular components -->
+<div class="container">
+  <h2>My Profile</h2>
+  <form (ngSubmit)="updateProfile()">
+    <label>Full Name:</label>
+    <input
+      type="text"
+      [(ngModel)]="profile.fullName"
+      name="fullName"
+      required
+    />
+
+    <label>Email:</label>
+    <input type="email" [(ngModel)]="profile.email" name="email" required />
+
+    <label>Password:</label>
+    <input
+      type="password"
+      [(ngModel)]="profile.password"
+      name="password"
+      required
+    />
+
+    <label>Address:</label>
+    <input type="text" [(ngModel)]="profile.address" name="address" required />
+
+    <label>Phone:</label>
+    <input type="text" [(ngModel)]="profile.phone" name="phone" required />
+
+    <button type="submit">Update</button>
+  </form>
+  <p class="success">{{ message }}</p>
+  <button (click)="logout()" style="margin-top: 20px; background: #dc3545">
+    Logout
+  </button>
+</div>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Your Order History</h2>
+      <table *ngIf="orderHistory.length > 0">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Product ID</th>
+            <th>Amount (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of orderHistory">
+            <td>{{ order.id }}</td>
+            <td>{{ order.orderDate | date : "short" }}</td>
+            <td>{{ order.productId }}</td>
+            <td>{{ order.amount }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="orderHistory.length === 0">No orders found.</p>
+    </div>
+  </body>
+</html>
